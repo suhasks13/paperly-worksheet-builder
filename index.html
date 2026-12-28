@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#ffffff">
+<meta name="description" content="Turn a topic or your own lesson notes into a printable worksheet. Edit individual questions, try variations and export a separate answer key.">
+<title>Paperly · Worksheet Builder</title>
+<link rel="icon" type="image/svg+xml" href="assets/mark.svg">
+<link rel="preload" as="font" href="assets/inter.woff2" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+<script defer src="icons.js"></script>
+<script defer src="topics.js"></script>
+<script defer src="questions.js"></script>
+<script defer src="paper.js"></script>
+<script defer src="app.js"></script>
+</head>
+<body>
+<header class="sitehead">
+ <div class="topbar wrap">
+  <a class="brand" href="#builder" aria-label="Paperly home"><img src="assets/mark.svg" alt="">Paperly</a>
+  <nav aria-label="Main navigation">
+   <button class="nav current" data-act="builder" aria-current="page"><i data-i="SquarePen"></i>Builder</button>
+   <button class="nav" data-act="library"><i data-i="FolderOpen"></i>My worksheets</button>
+   <button class="nav" data-act="templates"><i data-i="LayoutGrid"></i>Templates</button>
+  </nav>
+  <div class="top-actions">
+   <button type="button" class="cloud" data-act="save" title="Save a named copy on this device"><i data-i="CloudCheck"></i><span>Saved locally</span></button>
+   <span class="vline"></span>
+   <button class="icon help" data-act="help" aria-label="Help and keyboard shortcuts" title="Help"><i data-i="CircleHelp"></i></button>
+   <button class="avatar" data-act="profile" aria-label="Teacher profile" title="Teacher profile">SK</button>
+  </div>
+ </div>
+</header>
+<main id="builder" class="wrap">
+ <div class="action-row">
+  <h1>Worksheet builder</h1>
+  <div class="actions">
+   <button class="icon" data-act="undo" title="Undo (Ctrl + Z)" aria-label="Undo" disabled><i data-i="Undo2"></i></button>
+   <button class="icon" data-act="redo" title="Redo (Ctrl + Shift + Z)" aria-label="Redo" disabled><i data-i="Redo2"></i></button>
+   <span class="vline"></span>
+   <button class="btn" data-act="print" aria-label="Print worksheet"><i data-i="Printer"></i><span>Print</span></button>
+   <button class="btn primary" data-act="export"><i data-i="Download"></i>Export PDF</button>
+  </div>
+ </div>
+ <div class="workspace">
+  <aside class="settings box" id="settings">
+   <div class="settings-head">
+    <h2><i data-i="SlidersHorizontal"></i>Settings</h2>
+    <button class="textbtn mobile-quick" data-act="showpreview"><i data-i="Eye"></i>Preview</button>
+    <button class="quiet" data-act="reset" title="Reset worksheet settings"><i data-i="RotateCcw"></i>Reset</button>
+   </div>
+   <form id="options">
+    <div class="group topic-group">
+     <div class="topic-label">
+      <label for="topic">Topic or lesson</label>
+      <button type="button" class="textbtn" data-act="lesson"><i data-i="Paperclip"></i><span>Add lesson</span></button>
+     </div>
+     <div class="topic-input"><input id="topic" class="field" type="text" placeholder="e.g. The solar system" maxlength="110" autocomplete="off" required><button type="button" class="icon" aria-label="Clear topic" title="Clear topic" data-act="clear"><i data-i="X"></i></button></div>
+     <div id="attached" hidden></div>
+    </div>
+    <div class="cols">
+     <div class="group">
+      <label for="grade">Grade level</label>
+      <div class="select"><i data-i="GraduationCap"></i><select id="grade" class="field"></select><i data-i="ChevronDown"></i></div>
+     </div>
+     <div class="group">
+      <label for="count">Questions</label>
+      <div class="stepper">
+       <button class="icon" type="button" aria-label="Fewer questions" data-act="less"><i data-i="Minus"></i></button>
+       <input id="count" type="number" min="1" max="20" inputmode="numeric" value="10" required>
+       <button class="icon" type="button" aria-label="More questions" data-act="more"><i data-i="Plus"></i></button>
+      </div>
+     </div>
+    </div>
+    <fieldset class="group">
+     <legend>Difficulty</legend>
+     <div class="difficulty" id="difficulty"></div>
+    </fieldset>
+    <fieldset class="group types">
+     <legend>Question types</legend>
+     <div id="types"></div>
+    </fieldset>
+    <div class="advanced">
+     <button class="advanced-btn" type="button" aria-controls="extras" aria-expanded="false" data-act="advanced"><i data-i="Settings2"></i>More options<i data-i="ChevronDown"></i></button>
+     <div id="extras" hidden></div>
+    </div>
+    <button type="submit" class="btn primary generate"><i data-i="Sparkles"></i>Generate worksheet</button>
+   </form>
+  </aside>
+  <section id="preview" class="preview box" aria-label="Worksheet preview">
+   <div class="toolrow">
+    <div class="switch" role="group" aria-label="Worksheet version">
+     <button data-act="student" aria-pressed="true"><i data-i="BookOpen"></i>Student view</button>
+     <button data-act="key" aria-pressed="false"><i data-i="KeyRound"></i>Answer key</button>
+    </div>
+    <div class="preview-tools">
+     <button class="icon" data-act="shuffle" aria-label="Shuffle questions" title="Shuffle questions and choices"><i data-i="Shuffle"></i></button>
+     <span class="vline"></span>
+     <button class="icon minus" aria-label="Zoom out" title="Zoom out" data-act="minus"><i data-i="Minus"></i></button>
+     <button class="zoom" data-act="fit" title="Reset zoom">100%</button>
+     <button class="icon plus" aria-label="Zoom in" title="Zoom in" data-act="plus"><i data-i="Plus"></i></button>
+     <span class="vline"></span>
+     <button data-act="full" class="icon" title="Expand preview" aria-label="Expand preview"><i data-i="Maximize"></i></button>
+    </div>
+   </div>
+   <div id="notice" hidden></div>
+   <div class="canvas" tabindex="0" aria-label="Worksheet pages">
+    <div class="paper-stack" id="pages"></div>
+    <div class="under"><button class="btn" data-act="add"><i data-i="Plus"></i>Add question</button><button class="btn" data-act="save"><i data-i="Bookmark"></i>Save a copy</button></div>
+   </div>
+  </section>
+ </div>
+</main>
+<div id="mobile-jump" hidden><button data-act="jump"><i data-i="SlidersHorizontal"></i>Settings</button><span class="vline"></span><button data-act="export"><i data-i="Download"></i>Export PDF</button></div>
+<dialog id="dialog" aria-labelledby="dialog-title"></dialog>
+<div class="toast" id="toast" role="status" hidden></div>
+<div id="printing"></div>
+<div class="sr" id="updates" aria-live="polite"></div>
+<noscript>Enable JavaScript to create and edit worksheets in Paperly.</noscript>
+</body>
+</html>
