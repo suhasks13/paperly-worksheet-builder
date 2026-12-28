@@ -1,16 +1,18 @@
 # Paperly
 
+**[Open Paperly](https://suhasks13.github.io/paperly-worksheet-builder/)** in your phone or computer browser. No installation required.
+
 Paperly is a worksheet builder for teachers. Start from a topic, choose a classroom template, or paste lesson notes. Edit the questions in the preview and export a student worksheet and a separate answer key.
 
-## Try it locally
+## Run a local copy (optional)
 
-Open `index.html` in a modern browser, or run a local server in this directory.
+Download or clone the repository. Open `index.html` in a browser, or run this command from the project folder if you have Python 3 installed.
 
 ```sh
 python3 -m http.server 8000
 ```
 
-Visit [localhost on port 8000](http://localhost:8000). No dependency installation, build step or API key is required.
+While the server is running, open `http://localhost:8000` on the same device. To use Paperly on your phone, open the [live site](https://suhasks13.github.io/paperly-worksheet-builder/).
 
 ## Classroom demo
 
